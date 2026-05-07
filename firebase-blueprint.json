@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Stores user progress, streaks, and gamification data.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "points": { "type": "integer" },
+        "level": { "type": "integer" },
+        "streak": { "type": "integer" },
+        "lastActive": { "type": "string", "format": "date-time" },
+        "dailyGoal": { "type": "integer", "description": "Target new words per day" },
+        "learningLanguage": { "type": "string" },
+        "nativeLanguage": { "type": "string" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Word": {
+      "title": "Word Definition",
+      "description": "Global dictionary entry for a word.",
+      "type": "object",
+      "properties": {
+        "text": { "type": "string" },
+        "translation": { "type": "string" },
+        "phonetic": { "type": "string" },
+        "category": { "type": "string" },
+        "level": { "type": "string", "enum": ["A1", "A2", "B1", "B2", "C1", "C2"] },
+        "imageUrl": { "type": "string" },
+        "audioUrl": { "type": "string" },
+        "exampleSentence": { "type": "string" },
+        "exampleTranslation": { "type": "string" }
+      },
+      "required": ["text", "translation", "level"]
+    },
+    "UserWord": {
+      "title": "User Word Progress",
+      "description": "Tracks a user's progress with a specific word using SRS.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "wordId": { "type": "string" },
+        "lastReview": { "type": "string", "format": "date-time" },
+        "nextReview": { "type": "string", "format": "date-time" },
+        "interval": { "type": "integer", "description": "Days until next review" },
+        "repetition": { "type": "integer", "description": "Count of successful repetitions" },
+        "ease": { "type": "number", "description": "Easiness factor for SM-2 algorithm" },
+        "status": { "type": "string", "enum": ["learning", "reviewing", "mastered"] },
+        "tags": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["userId", "wordId", "status"]
+    },
+    "ActivityLog": {
+      "title": "Activity Log",
+      "description": "Tracks daily learning activity.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "wordsLearned": { "type": "integer" },
+        "wordsReviewed": { "type": "integer" },
+        "studyTimeMinutes": { "type": "integer" }
+      },
+      "required": ["userId", "date"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profile documents."
+    },
+    "words/{wordId}": {
+      "schema": "Word",
+      "description": "Global word dictionary."
+    },
+    "users/{userId}/words/{wordId}": {
+      "schema": "UserWord",
+      "description": "User-specific progress for a word."
+    },
+    "users/{userId}/activity/{date}": {
+      "schema": "ActivityLog",
+      "description": "Daily activity logs for statistics."
+    }
+  }
+}

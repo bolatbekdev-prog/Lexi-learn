@@ -1,0 +1,9 @@
+{
+  "name": "Lexi-Learn",
+  "description": "Smart language learning platform with Spaced Repetition System (SRS) and AI-powered vocabulary tools.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ],
+  "majorCapabilities": []
+}
